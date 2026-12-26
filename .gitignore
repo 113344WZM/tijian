@@ -1,0 +1,20 @@
+# 虚拟环境（不进版本库）
+.venv/
+venv/
+env/
+
+# Python 缓存 / 构建产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 本地跑出来的报告
+reports/
+
+# 编辑器 / 系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

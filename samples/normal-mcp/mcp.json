@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tijian-demo": {
+      "command": "python",
+      "args": ["server.py"]
+    }
+  }
+}

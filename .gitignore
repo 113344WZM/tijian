@@ -5,6 +5,7 @@ env/
 
 # Python 缓存 / 构建产物
 __pycache__/
+.pytest_cache/
 *.py[cod]
 *.egg-info/
 build/

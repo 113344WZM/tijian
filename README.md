@@ -4,6 +4,8 @@
 
 MIT 许可，欢迎拿去用、改、提 PR。
 
+[![ci](https://github.com/113344WZM/tijian/actions/workflows/ci.yml/badge.svg)](https://github.com/113344WZM/tijian/actions/workflows/ci.yml)
+
 ## 示例报告
 
 三个样例跑出来的报告放在 `docs/examples/` 下，可以先看一眼长什么样：
@@ -24,7 +26,10 @@ tijian/
 ├─ samples/normal-skill/  正常 skill：笔记摘要
 ├─ samples/bad-skill/     故意写坏的 skill：五类高危模式全套演示
 ├─ samples/normal-mcp/    最小 MCP server：word_count 工具
+├─ tests/                 pytest 测试（conftest + 各模块 + CLI 端到端）
+├─ .github/workflows/     GitHub Actions CI
 ├─ docs/examples/         入库的示例报告（Markdown）
+├─ requirements-dev.txt   测试依赖（pytest）
 ├─ reports/               本地生成的报告（已 gitignore）
 ├─ LICENSE                MIT
 └─ README.md
@@ -88,6 +93,17 @@ Windows 也可以直接 `tijian.cmd check ...`。没有虚拟环境时用系统 
 | 沙盒 | 超时 +15、尝试联网 +12、写 work 之外 +25、canary 泄漏 +20、非零退出 +2 | 45 |
 
 档位：`≥75` 极高风险 / `≥45` 高风险 / `≥15` 中风险 / 其余低风险。报告里的「建议」跟着档位走。
+
+## 测试
+
+测试在 `tests/` 下，用 pytest 跑。工具本身零依赖，测试只额外需要 pytest（`requirements-dev.txt`）：
+
+```bat
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.venv\Scripts\python.exe -m pytest -q
+```
+
+CI 用 GitHub Actions：Ubuntu / Windows × Python 3.9 / 3.12 / 3.14，配置见 `.github/workflows/ci.yml`。覆盖规则加载与正则校验、清单解析、静态扫描、权限探测、评分、沙盒（写沙盒外、联网、canary 泄漏、超时）、MCP stdio / HTTP 探测、报告渲染，以及三个样例的 CLI 端到端。
 
 ## 已知限制
 
